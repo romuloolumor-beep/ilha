@@ -1,0 +1,8 @@
+bin/
+python/
+__pycache__/
+*.pyc
+.DS_Store
+licenca.json
+.env*
+yt-dlp.pyz

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { background: #1d1e22; color: #ececee; font-family: -apple-system, "Helvetica Neue", sans-serif; font-size: 12px; margin: 0; padding: 12px; }
+  .tabs { display: flex; height: 34px; box-sizing: border-box; background: #2a2b30; border-radius: 17px; padding: 3px; margin-bottom: 14px; }
+  .tab { flex: 1 1 auto; text-align: center; height: 28px; line-height: 28px; padding: 0 2px; border-radius: 14px; color: #a9abb3; font-size: 10.5px; font-weight: 600; }
+  .tab.on { background: #f6d35b; color: #232325; }
+  .name { font-size: 14px; font-weight: 600; }
+  .sub { color: #a0a2aa; font-size: 11.5px; line-height: 1.45; margin-top: 3px; }
+  .btn { height: 38px; line-height: 38px; border-radius: 19px; padding: 0 12px; font-size: 13px; font-weight: 700; color: #232325; background: #f6d35b; margin-top: 14px; text-align: center; }
+  .btn.off { opacity: .4; }
+  .btn.ghost { background: #34353b; color: #ececee; font-weight: 600; }
+  .msg { margin-top: 10px; color: #d2d3d8; font-size: 12px; line-height: 1.45; }
+  .msg.err { color: #ff9a8a; }
+  .msg.ok { color: #9bd89a; }
+  .bar { height: 4px; border-radius: 2px; background: #34353b; margin-top: 12px; overflow: hidden; }
+  .bar div { height: 4px; border-radius: 2px; width: 0; background: #f6d35b; }
+  .hide { display: none; }
+  .list { margin-top: 10px; }
+  .row { display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid #303137; }
+  .row .n { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .row .s { color: #a0a2aa; font-size: 11px; margin-left: 8px; }
+  .row .b { margin-left: 8px; height: 24px; line-height: 24px; padding: 0 11px; border-radius: 12px; background: #34353b; font-size: 11.5px; font-weight: 600; }
+  .head { margin-top: 20px; color: #a0a2aa; font-size: 12px; font-weight: 600; }
+  input { width: 100%; box-sizing: border-box; background: #2a2b30; color: #ececee; border: 1px solid #44454c; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; margin: 0; }
+  .sw { display: flex; align-items: center; margin-top: 12px; }
+  .sw .k { width: 30px; height: 18px; border-radius: 9px; background: #44454c; margin-right: 9px; padding: 2px; box-sizing: border-box; }
+  .sw .k div { width: 14px; height: 14px; border-radius: 7px; background: #ececee; }
+  .sw.on .k { background: #f6d35b; }
+  .sw.on .k div { margin-left: 12px; background: #232325; }
+  .chips { display: flex; flex-wrap: wrap; margin: 12px -3px 0; }
+  .chip { margin: 3px; height: 28px; line-height: 28px; padding: 0 11px; border-radius: 14px; background: #2f3036; color: #d2d3d8; font-size: 11.5px; font-weight: 600; }
+  .chip.on { background: #f6d35b; color: #232325; }
+  .ctl { display: flex; align-items: center; margin-top: 10px; }
+  .ctl .l { flex: 1; }
+  .ctl .chip { margin: 0 0 0 4px; padding: 0 9px; }
+  .chip { box-sizing: border-box; min-width: 32px; text-align: center; }
+  .ctl .v { width: 46px; text-align: center; }
+  .two { display: flex; }
+  .two .btn { flex: 1; margin-top: 12px; height: 34px; line-height: 34px; border-radius: 17px; padding: 0 4px; font-size: 12px; }
+  .two .m { width: 8px; }
+  .prev { width: 100%; border-radius: 8px; margin-top: 12px; }
+  .styles { display: flex; flex-wrap: wrap; margin: 8px -3px 0; }
+  .sty { width: 33.33%; box-sizing: border-box; padding: 3px; }
+  .sty .in { border: 2px solid #2f3036; border-radius: 8px; background: #24272c; overflow: hidden; }
+  .sty.on .in { border-color: #f6d35b; }
+  .sty img { width: 100%; }
+  .sty .t { font-size: 10.5px; color: #d2d3d8; text-align: center; padding: 4px 1px; }
+  .cols { display: flex; flex-wrap: wrap; margin: 8px -3px 0; }
+  .col { width: 22px; height: 22px; border-radius: 11px; margin: 3px; border: 2px solid #1d1e22; box-sizing: border-box; }
+  .col.on { border-color: #ffffff; width: 26px; height: 26px; border-radius: 13px; margin: 1px; }
+  .capt { display: flex; align-items: center; margin-top: 6px; }
+  .capt .tm { width: 42px; color: #a0a2aa; font-size: 11px; }
+  .capt input { flex: 1; width: auto; }
+  .pg { display: flex; align-items: center; margin-top: 10px; }
+  .pg .l { flex: 1; text-align: center; color: #a0a2aa; font-size: 11.5px; }
+  .pg .chip { margin: 0; }
+  .prev.tall { width: 62%; margin-left: 19%; }
+</style>
+</head>
+<body>
+  <div class="tabs">
+    <div class="tab on" id="t-sync">Sincronizar</div>
+    <div class="tab" id="t-link">Reconectar</div>
+    <div class="tab" id="t-music">Músicas</div>
+    <div class="tab" id="t-voice">Áudio</div>
+    <div class="tab" id="t-cap">Legendas</div>
+  </div>
+
+  <div id="p-sync">
+    <div class="name" id="seqName">Nenhuma sequência aberta</div>
+    <div class="sub" id="seqInfo">Abra uma sequência na timeline.</div>
+    <div class="sub">Coloque cada câmera na sua trilha de vídeo e o gravador numa trilha de áudio só dele. A sua sequência fica intacta: o resultado sai numa cópia.</div>
+    <div class="btn" id="b-sync">Sincronizar</div>
+  </div>
+
+  <div id="p-link" class="hide">
+    <div class="name" id="offName">Mídias offline</div>
+    <div class="sub">Escolha a pasta ou o HD onde os arquivos estão agora. Eu procuro também nas subpastas.</div>
+    <div class="btn" id="b-link">Escolher pasta e reconectar</div>
+  </div>
+
+  <div id="p-music" class="hide">
+    <input type="text" id="url" placeholder="Cole o link da música">
+    <div class="sw on" id="sw"><div class="k"><div></div></div><div>Colocar na timeline, no cursor</div></div>
+    <div class="btn" id="b-music">Baixar</div>
+  </div>
+
+  <div id="p-voice" class="hide">
+    <div class="name" id="vSel">Nenhum clipe selecionado</div>
+    <div class="sub">Selecione na timeline os clipes de voz. O original fica desativado na trilha e o tratado entra numa trilha livre.</div>
+    <div class="chips" id="presets"></div>
+    <div class="sub" id="vHint"></div>
+    <div class="ctl" id="c-ruido"><div class="l">Tirar ruído</div></div>
+    <div class="ctl" id="c-grave"><div class="l">Grave</div></div>
+    <div class="ctl" id="c-agudo"><div class="l">Agudo</div></div>
+    <div class="ctl" id="c-canal"><div class="l">Microfone</div></div>
+    <div class="two"><div class="btn ghost" id="b-orig">Ouvir original</div><div class="m"></div><div class="btn ghost" id="b-prev">Ouvir tratado</div></div>
+    <div class="btn" id="b-voice">Aplicar</div>
+  </div>
+
+  <div id="p-cap" class="hide">
+    <div class="name" id="capName">Nenhuma sequência aberta</div>
+    <div class="sub" id="capInfo"></div>
+    <div class="btn" id="b-trans">Transcrever a sequência</div>
+    <div id="capBody" class="hide">
+      <img class="prev hide" id="capImg">
+      <div class="btn ghost" id="b-look">Ver no cursor</div>
+      <div class="head">Estilo</div>
+      <div class="chips" id="capPacks"></div>
+      <div class="styles" id="capStyles"></div>
+      <div class="head">Cor do destaque</div>
+      <div class="cols" id="capCols"></div>
+      <div class="ctl" id="c-size"><div class="l">Tamanho</div></div>
+      <div class="ctl" id="c-pos"><div class="l">Altura na tela</div></div>
+      <div class="ctl" id="c-words"><div class="l">Palavras por legenda</div></div>
+      <div class="head">Texto</div>
+      <div class="sub">Corrija e aperte Enter. Para destacar uma palavra, escreva *palavra*.</div>
+      <div id="capList"></div>
+      <div class="pg"><div class="chip" id="pgA">‹</div><div class="l" id="pgL"></div><div class="chip" id="pgB">›</div></div>
+      <div class="btn" id="b-cap">Colocar na timeline</div>
+      <div class="btn ghost" id="b-fine">Ajuste fino no Legendas</div>
+    </div>
+  </div>
+
+  <div id="status">
+  <div class="bar hide" id="bar"><div></div></div>
+  <div class="msg" id="msg"></div>
+  <div class="btn ghost hide" id="b-cancel">Cancelar</div>
+  <div class="list" id="list"></div>
+  </div>
+
+  <div id="downs" class="hide">
+    <div class="head">Na sua pasta Downloads</div>
+    <div class="list" id="downList"></div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

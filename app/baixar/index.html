@@ -1,0 +1,93 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>DOW LINK</title>
+<style>
+*{box-sizing:border-box}
+:root{--b:#0b0f13;--p:#131921;--t:#f1f4f7;--m:#929fb0;--l:#252e38;--v:#6d93bf;--e:#ffffff;color-scheme:dark}
+html,body{margin:0;background:var(--b);color:var(--t);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;cursor:default}
+main{max-width:640px;margin:0 auto;padding:22px 26px 26px}
+header{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+header svg{width:46px;height:46px;border-radius:11px;box-shadow:0 0 0 1px var(--l)}
+h1{font-size:23px;font-weight:600;margin:0;flex:1}
+button{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:24px;height:42px;padding:0 18px}
+button:hover{border-color:#405064}button:focus-visible,input:focus{outline:2px solid var(--v);outline-offset:1px}
+button:disabled{opacity:.45}
+button.on{background:var(--v);border-color:var(--v);color:var(--e);font-weight:600}
+.txt{background:none;border:0;padding:0 4px;height:28px;color:var(--m);font-size:13px;border-radius:8px}.txt:hover{color:var(--t)}
+.ln{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:24px;height:46px;padding:0 18px;-webkit-user-select:text;user-select:text}
+input::placeholder{color:var(--m)}.ln button{height:46px}
+#msg{min-height:22px;margin:9px 4px;font-size:14px;color:var(--m)}#msg.ruim{color:#ffb4a8}#msg.bom{color:var(--v)}
+.cx{background:var(--p);border:1px solid var(--l);border-radius:14px}
+#video{display:flex;gap:15px;padding:13px;align-items:center;height:134px;margin-bottom:12px}
+#capa{width:76px;height:106px;border-radius:9px;background:#1d2630;flex:none;display:grid;place-items:center;overflow:hidden}
+#capa img{width:100%;height:100%;object-fit:cover}#capa svg{width:26px;fill:#405064}
+#nome{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.mu{color:var(--m);font-size:13px}
+.md{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+#go{width:100%;height:50px;position:relative;overflow:hidden;font-size:16px}
+#go.and{background:var(--p);color:var(--t);border-color:var(--l);opacity:1}
+#bar{position:absolute;left:0;top:0;bottom:0;width:0;background:#314257}#go.and #bar{transition:width .25s}#go:disabled{background:var(--p);border-color:var(--l);color:var(--m);opacity:1}#gt{position:relative}
+.sv{display:flex;align-items:center;gap:12px;margin-top:8px;padding:9px 9px 9px 16px;border-radius:24px}.sv svg{width:20px;flex:none;fill:var(--v)}.sv>div{flex:1;min-width:0;line-height:1.3}#pasta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#troca{height:36px;padding:0 15px;border-color:#405064}#hist{margin-top:20px}
+h2{font-size:13px;font-weight:500;color:var(--m);margin:0 4px 8px}
+#lista button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:12px;margin-bottom:6px;padding:0 14px;height:44px}
+#lista svg{width:17px;flex:none;fill:var(--v)}#lista b{flex:1;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ilha header svg{display:none}.ilha h1{font-size:30px}.ilha main{padding-top:44px}
+[hidden]{display:none!important}
+
+:root{--gelo:#6d93bf;--claro:#a9c9e8;--marca:linear-gradient(180deg,#5f86b4,#41618c);--luz:rgba(84,125,175,.34);--tinta:#fff;--texto:#f3f6f9;--fraco:#a3adb9;--linha:rgba(255,255,255,.09);
+--vidro:linear-gradient(180deg,rgba(40,55,73,.50),rgba(9,14,21,.72));--brilho:inset 0 1px 0 rgba(255,255,255,.13),0 22px 60px rgba(0,0,0,.42);
+--chip:rgba(255,255,255,.075);--chip2:rgba(255,255,255,.15);--poco:rgba(0,2,6,.36);--lado:96px}
+html{background:#04060a;height:100%}
+body{background:url(__FUNDO__) center/cover no-repeat fixed!important;color:var(--texto);font-family:-apple-system,"SF Pro Text",Inter,sans-serif!important;-webkit-font-smoothing:antialiased}
+html,body{min-height:100%}body{overflow:auto}body{padding-left:var(--lado)}
+:root{--b:#04060a;--p:rgba(255,255,255,.075);--t:#f3f6f9;--m:#a3adb9;--l:transparent;--v:#a9c9e8;--e:#fff}
+main,.ilha main{margin:34px auto!important;padding:34px 36px 36px!important;max-width:680px;border-radius:30px;background:var(--vidro);-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);box-shadow:var(--brilho);border:1px solid var(--linha)}
+h1{font-weight:500!important;letter-spacing:-.022em}button{box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}button:hover{background:var(--chip2)}button.on,button.on:hover{background:var(--marca);color:#fff;font-weight:500;box-shadow:0 4px 18px var(--luz),inset 0 1px 0 rgba(255,255,255,.22)}.txt{box-shadow:none}.txt:hover{background:none}
+input{background:var(--poco);border-color:var(--linha)}.cx{background:var(--poco);border-color:var(--linha);border-radius:20px}.sv{border-radius:24px}#capa{background:var(--chip)}#bar{background:#41618c}#troca{border-color:transparent}#go:disabled{background:var(--chip);box-shadow:none}
+</style></head><body><main>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0d110e"/><path d="M17 15h30L32 39z" fill="#39ff5a" stroke="#39ff5a" stroke-width="5" stroke-linejoin="round"/><path d="M17 51h30" stroke="#39ff5a" stroke-width="5.5" stroke-linecap="round"/></svg><h1>DOW LINK</h1><button class="txt" id="atu">Atualizar</button></header>
+<div class="ln"><input id="link" aria-label="Link do vídeo" placeholder="Cola o link do Instagram ou do X" autocomplete="off" spellcheck="false"><button id="colar">Colar</button></div>
+<div class="sv cx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4.500l2 2.500H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><div><div class="mu">Salvar em</div><div id="pasta"></div></div><button class="txt" id="abre">Abrir</button><button id="troca">Escolher pasta</button></div>
+<div id="msg" role="status"></div>
+<div class="cx" id="video"><div id="capa"></div><div><div id="nome"></div><div class="mu" id="det"></div></div></div>
+<div class="md"><button data-m="video">Vídeo com áudio</button><button data-m="audio">Só o áudio</button></div>
+<button id="go" class="on" disabled><i id="bar"></i><span id="gt"></span></button>
+<div id="hist" hidden><h2>Últimos baixados</h2><div id="lista"></div></div>
+</main><script>
+const K="__TOKEN__",$=s=>document.getElementById(s);
+const PLAY='<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>',NOTA='<svg viewBox="0 0 24 24"><path d="M9 3v11.2A4 4 0 1 0 11 17.600V7h7V3z"/></svg>';
+if(location.search=="?ilha"){document.documentElement.className="ilha";document.querySelector("h1").textContent=document.title="Baixar vídeo"}
+let info=null,modo="video",baixando=false,seq=0,ultimo="",fim=null;
+async function api(a,b){try{const r=await fetch("/"+a,{method:"POST",headers:{"X-K":K},body:JSON.stringify(b||{})});return await r.json()}catch(e){return{erro:"O app perdeu a conexão. Fecha e abre de novo."}}}
+function msg(t,c){$("msg").textContent=t||"";$("msg").className=c||""}
+function botao(){const n=info&&info.quantos>1?info.quantos:0;
+ if(!baixando){$("gt").textContent=modo=="audio"?(n?"Baixar "+n+" áudios":"Baixar áudio"):(n?"Baixar "+n+" vídeos":"Baixar vídeo");$("bar").style.width=0}
+ $("go").className=baixando?"and":"on";$("go").disabled=!info&&!baixando;
+ document.querySelectorAll("[data-m]").forEach(b=>{b.className=b.dataset.m==modo?"on":"";b.setAttribute("aria-pressed",b.dataset.m==modo);b.disabled=baixando});$("troca").disabled=baixando;
+ $("link").disabled=$("colar").disabled=baixando}
+function video(){const c=$("capa");c.innerHTML=PLAY;
+ if(!info){$("nome").textContent="";$("det").textContent="O vídeo aparece aqui.";return}
+ $("nome").textContent=info.nome;const d=[info.site];
+ if(info.quantos>1)d.push(info.quantos+" vídeos");else if(info.dur){const s=Math.round(info.dur);d.push(Math.floor(s/60)+":"+String(s%60).padStart(2,"0"))}
+ if(info.w)d.push(info.w+" × "+info.h);$("det").textContent=d.join(", ");
+ if(info.capa){const i=new Image();i.alt="";i.onload=()=>c.replaceChildren(i);i.src="/capa/"+info.id}}
+async function analisar(){const t=$("link").value.trim();if(baixando||t==ultimo&&info)return;ultimo=t;const n=++seq;info=null;video();botao();
+ if(!t)return msg();msg("Procurando o vídeo…");const r=await api("analisar",{link:t});if(n!=seq)return;
+ if(r.erro){ultimo="";return msg(r.erro,"ruim")}info=r;msg();video();botao()}
+let tm;$("link").oninput=()=>{clearTimeout(tm);tm=setTimeout(analisar,600)};
+$("link").onkeydown=e=>{if(e.key=="Enter"){clearTimeout(tm);info&&$("link").value.trim()==ultimo?baixar():analisar()}};
+$("colar").onclick=async()=>{const r=await api("colar");if(r.erro||!r.texto)return msg("Não tem link copiado. Copia o link do vídeo primeiro.","ruim");$("link").value=r.texto;clearTimeout(tm);ultimo="";analisar()};
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{modo=b.dataset.m;api("modo",{modo});botao()});
+async function baixar(){if(!info||baixando)return;baixando=true;msg();$("gt").textContent="Começando…";botao();const r=await api("baixar",{id:info.id,modo});
+ if(r.erro){baixando=false;botao();return msg(r.erro,"ruim")}segue(r.n)}
+async function segue(n){const e=await api("estado"),j=e.job;
+ if(e.erro){baixando=false;botao();return msg(e.erro,"ruim")}
+ if(j.status=="baixando"){const p=Math.round((j.prog||0)*100);$("bar").style.width=p+"%";$("gt").textContent=(j.fase=="Baixando"?"Baixando "+p+"%":j.fase+"…")+"  ·  Cancelar";return setTimeout(()=>segue(n),300)}
+ baixando=false;botao();pinta(e);
+ if(j.status=="erro")msg(j.erro,"ruim");else if(j.status=="cancelado")msg("Download cancelado.");else msg(j.saidas.length<j.total?j.saidas.length+" de "+j.total+(modo=="audio"?" salvos. O resto não tem som ou falhou.":" salvos. O resto falhou."):j.saidas.length>1?j.saidas.length+" arquivos salvos na pasta.":"Pronto, salvo na pasta.","bom")}
+$("go").onclick=()=>baixando?api("cancelar"):baixar();
+function pinta(e){const ps=(e.pasta||"").split(" › ");$("pasta").title=e.pasta||"";$("pasta").textContent=(ps.length>2?"… › ":"")+ps.slice(-2).join(" › ");$("hist").hidden=!e.lista.length;
+ $("lista").replaceChildren(...e.lista.map(x=>{const b=document.createElement("button");b.innerHTML=(x.modo=="audio"?NOTA:PLAY)+"<b></b><span class=mu>Mostrar</span>";b.querySelector("b").textContent=b.title=x.nome;b.onclick=()=>api("abrir",{arq:x.arq});return b}))}
+$("abre").onclick=()=>api("abrir");$("troca").onclick=async()=>{const b=$("troca");b.disabled=true;await api("pasta");b.disabled=false;pinta(await api("estado"))};
+$("atu").onclick=async()=>{const b=$("atu");b.disabled=true;msg("Atualizando…");const r=await api("atualizar");b.disabled=false;r.erro?msg(r.erro,"ruim"):msg(r.ok,"bom")};
+(async()=>{const e=await api("estado");modo=e.modo||"video";video();botao();if(e.erro)return msg(e.erro,"ruim");pinta(e);if(!e.ffmpeg)msg("Falta o ffmpeg neste Mac.","ruim");$("link").focus()})();
+</script></body></html>
